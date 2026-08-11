@@ -1,3 +1,5 @@
+mod sys;
+
 fn main() {
-    println!("Hello, world!");
+    sys::write(1, b"hello");
 }
