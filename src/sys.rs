@@ -3,15 +3,8 @@ use core::arch::asm;
 // linux x86_64 syscalls, NOT PORTABLE
 const WRITE_SYSCALL_NUM: usize = 1;
 
-#[allow(non_camel_case_types)]
-type size_t = usize;
-#[allow(non_camel_case_types)]
-type ssize_t = isize;
-#[allow(non_camel_case_types)]
-type int = i32;
-
-pub fn write(file_descriptor: int, buffer: &[u8]) -> ssize_t {
-    let bytes_written: ssize_t;
+pub fn write(file_descriptor: i32, buffer: &[u8]) -> isize {
+    let bytes_written: isize;
 
     let buffer_pointer = buffer.as_ptr();
     let buffer_byte_length = buffer.len();
