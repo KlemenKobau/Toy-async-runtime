@@ -128,20 +128,8 @@ Docs: [`syscall_64.tbl` on
 kernel.org](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/x86/entry/syscalls/syscall_64.tbl)
 is the authoritative source for x86_64 syscall numbers.
 
-## Milestone 2 preview: epoll
+## Milestone 2: epoll and timers
 
-Not yet implemented — covered here as a pointer for when the plumbing
-above is proven out. `epoll_create1`, `epoll_ctl`, `epoll_wait` will
-layer on the same `syscallN` primitives. Since there's no libc, the
-`epoll_event` struct has to be hand-defined to match the kernel's ABI
-layout exactly: `#[repr(C, packed)]` with a `u32` (events) followed by a
-`u64` (data) — packed specifically because that's the real x86_64 kernel
-struct layout, not the naturally-aligned layout Rust would otherwise
-choose. Getting this wrong (e.g. leaving off `packed`) is a realistic way
-to corrupt the struct passed to the kernel.
-
-Docs: [`epoll(7)`](https://man7.org/linux/man-pages/man7/epoll.7.html)
-(overview + `struct epoll_event` layout),
-[`epoll_create1(2)`](https://man7.org/linux/man-pages/man2/epoll_create1.2.html),
-[`epoll_ctl(2)`](https://man7.org/linux/man-pages/man2/epoll_ctl.2.html),
-[`epoll_wait(2)`](https://man7.org/linux/man-pages/man2/epoll_wait.2.html).
+`epoll_ctl`, `epoll_wait`, and the `timerfd_*` syscalls layer on the same
+`syscallN` primitives above but have their own struct-layout and
+semantics details — see `research/EPOLL.md`.
