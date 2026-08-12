@@ -20,9 +20,5 @@ A toy async runtime built from scratch to learn OS/runtime fundamentals: driving
 
 ## Architecture
 
-- `src/sys.rs` (in progress): the raw syscall layer. `syscall0`..`syscall6` wrap the x86_64 Linux `syscall` instruction directly via `core::arch::asm!` — no `libc` dependency. Calling convention: syscall number goes into `rax` and is overwritten with the return value; arguments go in `rdi, rsi, rdx, r10, r8, r9` (`r10`, not `rcx` — `rcx` and `r11` are clobbered by the `syscall` instruction itself and must be marked as such). A negative return in `[-4095, -1]` means `-errno`.
-- Being built in two milestones, detailed in `docs/superpowers/specs/2026-08-11-raw-syscalls-epoll-design.md`:
-  1. Raw syscall plumbing, proven out with `write` and `exit_group` (not `exit` — `exit_group` terminates the whole process, which matters once the runtime is multithreaded).
-  2. `epoll_create1`/`epoll_ctl`/`epoll_wait` layered on top of the same `syscallN` primitives, with hand-defined `#[repr(C, packed)]` structs (e.g. `epoll_event`) and flag constants, since there's no libc to import them from.
 - `research/SYSTEM-CALLS.md` accumulates syscall ABI notes and findings as the user learns them — check it for the current understanding of calling conventions and syscall numbers before assuming register layouts.
 - Design specs for larger pieces of work live under `docs/superpowers/specs/`, following the superpowers brainstorming/writing-plans workflow.
